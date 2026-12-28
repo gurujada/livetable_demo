@@ -5,7 +5,7 @@ defmodule Demo.MixProject do
     [
       app: :demo,
       version: "0.1.0",
-      elixir: "~> 1.15",
+      elixir: "~> 1.20",
       elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       aliases: aliases(),
@@ -48,9 +48,10 @@ defmodule Demo.MixProject do
       {:tailwind, "~> 0.3", runtime: Mix.env() == :dev},
 
       # UI Libraries
-      {:sutra_ui, "~> 0.4.0", override: true},
-      # LiveTable 0.5 from GitHub (the commit in mix.lock) until it is published to Hex.
-      {:live_table, git: "git@github.com:gurujada/live_table.git", branch: "master", override: true},
+      # Both from GitHub (the commits in mix.lock) until 0.5.0 is on Hex.
+      {:sutra_ui, github: "gurujada/sutra_ui", branch: "master", override: true},
+      {:live_table,
+       git: "git@github.com:gurujada/live_table.git", branch: "master", override: true},
 
       # Utilities
       {:swoosh, "~> 1.16"},
@@ -61,7 +62,7 @@ defmodule Demo.MixProject do
       {:jason, "~> 1.2"},
       {:dns_cluster, "~> 0.1.1"},
       {:bandit, "~> 1.5"},
-      {:typst, "~> 0.4.4"},
+      {:typst, "~> 0.5.0"},
       # Highlights each demo's source for its Code tab.
       {:makeup_elixir, "~> 1.0"},
       {:igniter, "~> 0.7"},

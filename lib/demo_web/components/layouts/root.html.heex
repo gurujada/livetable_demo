@@ -17,28 +17,7 @@
     <link phx-track-static rel="stylesheet" href={~p"/assets/css/app.css"} />
     <script defer phx-track-static type="text/javascript" src={~p"/assets/js/app.js"}>
     </script>
-    <script>
-      (function() {
-        const THEME_KEY = 'sutra-ui:theme';
-        const theme = localStorage.getItem(THEME_KEY) ||
-          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        if (theme === 'dark') {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-        
-        window.addEventListener('sutra-ui:set-theme', (e) => {
-          const newTheme = e.detail?.theme;
-          if (newTheme === 'dark') {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
-          localStorage.setItem(THEME_KEY, newTheme);
-        });
-      })();
-    </script>
+    <SutraUI.ThemeSwitcher.theme_script />
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZPRLWYYM8H">

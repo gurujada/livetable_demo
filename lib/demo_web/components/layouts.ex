@@ -104,14 +104,12 @@ defmodule DemoWeb.Layouts do
                 </:trigger>
                 <.dropdown_label>{length(@demos)} Demos</.dropdown_label>
                 <.dropdown_separator />
-                <.dropdown_item :for={demo <- @demos}>
-                  <a
-                    href={demo.path}
-                    class={[
-                      "flex items-center gap-3 w-full",
-                      Map.get(demo, :featured) && "text-cyan-400"
-                    ]}
-                  >
+                <.dropdown_item
+                  :for={demo <- @demos}
+                  href={demo.path}
+                  class={demo[:featured] && "text-cyan-400"}
+                >
+                  <span class="flex w-full items-center gap-3">
                     <span class={[
                       "demo-number flex items-center justify-center w-6 h-6 rounded text-xs font-bold",
                       Map.get(demo, :featured) &&
@@ -121,7 +119,7 @@ defmodule DemoWeb.Layouts do
                       {demo.number}
                     </span>
                     <span class="flex-1">{demo.name}</span>
-                  </a>
+                  </span>
                 </.dropdown_item>
               </.dropdown_menu>
             </div>
@@ -235,80 +233,8 @@ defmodule DemoWeb.Layouts do
       </footer>
     </div>
 
-    <.flash_group flash={@flash} />
-    """
-  end
-
-  @doc """
-  Shows the flash group with standard titles and content.
-
-  ## Examples
-
-      <.flash_group flash={@flash} />
-  """
-  attr(:flash, :map, required: true, doc: "the map of flash messages")
-  attr(:id, :string, default: "flash-group", doc: "the optional id of flash container")
-
-  def flash_group(assigns) do
-    ~H"""
-    <div id={@id} class="fixed top-20 right-4 z-50 flex flex-col gap-2" aria-live="polite">
-      <.flash_message :if={Phoenix.Flash.get(@flash, :info)} kind={:info} flash={@flash} />
-      <.flash_message :if={Phoenix.Flash.get(@flash, :error)} kind={:error} flash={@flash} />
-
-      <div
-        id="client-error"
-        class="hidden phx-client-error:flex items-center gap-3 px-4 py-3 rounded-xl bg-destructive text-destructive-foreground shadow-lg"
-      >
-        <.icon name="lucide-wifi-off" class="size-5" />
-        <div>
-          <p class="font-semibold">{gettext("We can't find the internet")}</p>
-          <p class="text-sm flex items-center gap-1 opacity-90">
-            {gettext("Attempting to reconnect")}
-            <.icon name="lucide-loader-circle" class="size-3 animate-spin" />
-          </p>
-        </div>
-      </div>
-
-      <div
-        id="server-error"
-        class="hidden phx-server-error:flex items-center gap-3 px-4 py-3 rounded-xl bg-destructive text-destructive-foreground shadow-lg"
-      >
-        <.icon name="lucide-alert-triangle" class="size-5" />
-        <div>
-          <p class="font-semibold">{gettext("Something went wrong!")}</p>
-          <p class="text-sm flex items-center gap-1 opacity-90">
-            {gettext("Attempting to reconnect")}
-            <.icon name="lucide-loader-circle" class="size-3 animate-spin" />
-          </p>
-        </div>
-      </div>
-    </div>
-    """
-  end
-
-  attr(:kind, :atom, required: true)
-  attr(:flash, :map, required: true)
-
-  defp flash_message(assigns) do
-    ~H"""
-    <div
-      class={[
-        "flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg backdrop-blur-sm",
-        @kind == :info && "bg-primary/90 text-primary-foreground",
-        @kind == :error && "bg-destructive/90 text-destructive-foreground"
-      ]}
-      role="alert"
-    >
-      <.icon name={if @kind == :info, do: "lucide-info", else: "lucide-circle-alert"} class="size-5" />
-      <p class="font-medium">{Phoenix.Flash.get(@flash, @kind)}</p>
-      <button
-        type="button"
-        class="ml-auto p-1.5 rounded-lg hover:bg-white/20 transition-colors"
-        phx-click={JS.push("lv:clear-flash", value: %{key: @kind}) |> JS.hide(to: "#flash-group")}
-      >
-        <.icon name="lucide-x" class="size-4" />
-      </button>
-    </div>
+    <.toast_group flash={@flash} />
+    <.confirm_host />
     """
   end
 
