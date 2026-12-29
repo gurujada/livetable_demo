@@ -49,9 +49,7 @@ defmodule Demo.MixProject do
 
       # UI Libraries
       {:sutra_ui, "~> 0.5.0"},
-      # From GitHub (the commit in mix.lock) until 0.5.0 is on Hex.
-      {:live_table,
-       git: "git@github.com:gurujada/live_table.git", branch: "master", override: true},
+      {:live_table, "~> 0.5.0"},
 
       # Utilities
       {:swoosh, "~> 1.16"},
