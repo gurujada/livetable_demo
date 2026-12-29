@@ -48,8 +48,8 @@ defmodule Demo.MixProject do
       {:tailwind, "~> 0.3", runtime: Mix.env() == :dev},
 
       # UI Libraries
-      # Both from GitHub (the commits in mix.lock) until 0.5.0 is on Hex.
-      {:sutra_ui, github: "gurujada/sutra_ui", branch: "master", override: true},
+      {:sutra_ui, "~> 0.5.0"},
+      # From GitHub (the commit in mix.lock) until 0.5.0 is on Hex.
       {:live_table,
        git: "git@github.com:gurujada/live_table.git", branch: "master", override: true},
 
